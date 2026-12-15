@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Activity,
   BadgeCheck,
@@ -30,6 +30,17 @@ import { CARE_ASSETS } from '../data/assets';
 import { PATIENT_PROFILE } from '../data/initialCareData';
 import { CareTask } from '../types/care';
 
+function getTimeOfDayGreeting(date: Date = new Date()): string {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) {
+    return 'Good morning';
+  }
+  if (hour >= 12 && hour < 17) {
+    return 'Good afternoon';
+  }
+  return 'Good evening';
+}
+
 export function PatientOverviewView() {
   const {
     setActiveTab,
@@ -50,6 +61,16 @@ export function PatientOverviewView() {
 
   const [caregiverModalOpen, setCaregiverModalOpen] = useState(false);
   const [selectedVisit, setSelectedVisit] = useState<CareTask | null>(null);
+  const [greeting, setGreeting] = useState(() => getTimeOfDayGreeting());
+
+  useEffect(() => {
+    const syncGreeting = () => {
+      const nextGreeting = getTimeOfDayGreeting();
+      setGreeting((prev) => (prev === nextGreeting ? prev : nextGreeting));
+    };
+    const intervalId = window.setInterval(syncGreeting, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   const handleOpenUpdates = () => {
     markUpdatesRead();
@@ -131,7 +152,7 @@ export function PatientOverviewView() {
               )}
             </div>
             <h1 className="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Good morning, {activeAdmission?.patientName.split(' ')[0] ?? 'Rahul'}
+              {greeting}, {activeAdmission?.patientName.split(' ')[0] ?? 'Rahul'}
             </h1>
           </section>
 
