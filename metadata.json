@@ -1,0 +1,8 @@
+{
+  "name": "CareNest",
+  "description": "Inpatient caregiver companion for tracking daily care progress, doctor rounds, pinned questions, care tasks, and hospital campus details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
