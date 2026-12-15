@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { useLiquidGlassPhysics } from '../../hooks/useLiquidGlassPhysics';
+import { usePointerCapability } from '../../hooks/usePointerCapability';
 import { RippleLayer, useRipple } from './RippleLayer';
 
 interface InteractiveGlassTileProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
@@ -10,7 +11,7 @@ interface InteractiveGlassTileProps extends Omit<HTMLMotionProps<'button'>, 'chi
   fullWidth?: boolean;
 }
 
-export function InteractiveGlassTile({
+function DesktopPhysicsTile({
   children,
   className = '',
   maxTilt = 2.2,
@@ -92,6 +93,50 @@ export function InteractiveGlassTile({
           {children}
         </div>
       </motion.button>
+    </div>
+  );
+}
+
+export function InteractiveGlassTile({
+  children,
+  className = '',
+  maxTilt = 2.2,
+  maxPull = 2,
+  fullWidth = false,
+  type = 'button',
+  onPointerDown,
+  ...props
+}: InteractiveGlassTileProps) {
+  const { canHoverPhysics } = usePointerCapability();
+
+  if (canHoverPhysics && !props.disabled) {
+    return (
+      <DesktopPhysicsTile
+        className={className}
+        maxTilt={maxTilt}
+        maxPull={maxPull}
+        fullWidth={fullWidth}
+        type={type}
+        onPointerDown={onPointerDown}
+        {...props}
+      >
+        {children}
+      </DesktopPhysicsTile>
+    );
+  }
+
+  return (
+    <div className={fullWidth ? 'h-full w-full' : 'inline-flex'}>
+      <button
+        type={type}
+        onPointerDown={onPointerDown as React.PointerEventHandler<HTMLButtonElement> | undefined}
+        className={`relative overflow-hidden active:scale-[0.98] transition-transform duration-100 ${className}`}
+        {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
+      >
+        <div className="relative z-10 w-full h-full flex flex-col gap-[inherit] items-stretch justify-between">
+          {children}
+        </div>
+      </button>
     </div>
   );
 }

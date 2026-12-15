@@ -40,19 +40,19 @@ export function GlassModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/35 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/45 lg:backdrop-blur-sm"
             aria-hidden="true"
           />
 
           {/* Modal Card: Liquid Glass Header + Solid High-Contrast Clinical Body */}
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 18, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.7 }}
-            className="relative z-10 w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] overflow-hidden border border-white/85 dark:border-dark-outline-variant/45 shadow-[0_26px_64px_rgba(16,28,44,0.24)] bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-low/95 backdrop-blur-2xl"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] overflow-hidden border border-white/85 dark:border-dark-outline-variant/45 shadow-[0_22px_54px_rgba(16,28,44,0.22)] bg-light-surface-container-lowest dark:bg-dark-surface-container-low lg:bg-light-surface-container-lowest/95 lg:dark:bg-dark-surface-container-low/95 lg:backdrop-blur-2xl"
           >
             {/* Mobile Sheet Handle */}
             <div className="sm:hidden pt-2.5 pb-1 flex justify-center liquid-glass-strong">

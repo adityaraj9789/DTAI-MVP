@@ -58,14 +58,6 @@ export function GlassNavigation() {
     borderGlowOpacity: 0.62,
   });
 
-  const dockPhysics = useLiquidGlassPhysics({
-    maxPull: 0,
-    maxTilt: 0,
-    lightRadius: 185,
-    lightOpacity: 0.34,
-    borderGlowOpacity: 0.72,
-  });
-
   const handleAskDoctor = () => {
     setActiveTab('care-plan');
     window.setTimeout(() => {
@@ -238,49 +230,19 @@ export function GlassNavigation() {
       {/* Mobile & Tablet Floating Liquid Glass Bottom Dock */}
       <nav
         aria-label="Primary Navigation"
-        onPointerEnter={dockPhysics.handlers.onPointerEnter}
-        onPointerMove={dockPhysics.handlers.onPointerMove}
-        onPointerLeave={dockPhysics.handlers.onPointerLeave}
-        className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[424px] rounded-full liquid-glass-strong px-2 py-1.5 z-30 overflow-hidden"
+        className="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[424px] rounded-full liquid-glass-dock px-2 py-1.5 z-30 overflow-hidden"
       >
-        {dockPhysics.active && (
-          <>
-            <motion.span
-              aria-hidden="true"
-              style={{
-                background: dockPhysics.surfaceLight,
-                opacity: dockPhysics.spotlightOpacity,
-              }}
-              className="pointer-events-none absolute inset-0 rounded-full z-0"
-            />
-            <motion.span
-              aria-hidden="true"
-              style={{
-                background: dockPhysics.borderLight,
-                opacity: dockPhysics.spotlightOpacity,
-                mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                WebkitMask:
-                  'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-                maskComposite: 'exclude',
-                WebkitMaskComposite: 'xor',
-                padding: '1px',
-              }}
-              className="pointer-events-none absolute inset-0 rounded-full z-0"
-            />
-          </>
-        )}
         <ul className="relative z-10 grid grid-cols-5 items-center gap-0.5">
           {MOBILE_NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
             const Icon = item.icon;
             return (
               <li key={item.id}>
-                <motion.button
+                <button
                   type="button"
-                  whileTap={{ scale: 0.93 }}
                   onClick={() => setActiveTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative w-full min-h-[46px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                  className={`relative w-full min-h-[46px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-full active:scale-95 transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                     isActive
                       ? 'text-light-primary dark:text-dark-primary'
                       : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
@@ -289,17 +251,13 @@ export function GlassNavigation() {
                   {isActive && (
                     <motion.span
                       layoutId="mobile-nav-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 29 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#CBE7FF] via-[#DCEBFF] to-[#E6E0FF] dark:from-dark-primary/30 dark:to-dark-surface-container-highest border border-light-primary/40 dark:border-dark-primary/35 shadow-[0_6px_16px_rgba(24,99,139,0.2),inset_0_1px_0_rgba(255,255,255,0.96)]"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-b from-[#CBE7FF] via-[#DCEBFF] to-[#E6E0FF] dark:from-dark-primary/30 dark:to-dark-surface-container-highest border border-light-primary/40 dark:border-dark-primary/35 shadow-[0_4px_12px_rgba(24,99,139,0.18),inset_0_1px_0_rgba(255,255,255,0.96)]"
                     />
                   )}
-                  <motion.span
-                    animate={{ scale: isActive ? 1.1 : 1 }}
-                    transition={{ duration: 0.18 }}
-                    className="relative z-10 inline-flex"
-                  >
+                  <span className="relative z-10 inline-flex">
                     <Icon className="w-[19px] h-[19px]" aria-hidden="true" />
-                  </motion.span>
+                  </span>
                   <span className="relative z-10 font-label text-[11px] leading-tight whitespace-nowrap shrink-0">
                     {item.label}
                   </span>
@@ -311,7 +269,7 @@ export function GlassNavigation() {
                         className="absolute top-1.5 right-3 z-10 w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary"
                       />
                     )}
-                </motion.button>
+                </button>
               </li>
             );
           })}
