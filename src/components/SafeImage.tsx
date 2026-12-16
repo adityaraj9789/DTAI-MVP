@@ -33,7 +33,7 @@ export function SafeImage({
   alt,
   className = '',
   fallbackIcon = 'monitor_heart',
-  fallbackLabel = 'CareNest',
+  fallbackLabel = 'SwasthyaLink',
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 

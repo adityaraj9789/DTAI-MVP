@@ -94,7 +94,7 @@ export const DEMO_PERSONAS: Record<UserRole, PersonaSpec> = {
     role: 'super_admin',
     roleLabel: 'Platform Super Admin',
     hospitalId: 'platform-all',
-    hospitalName: 'CareNest Multi-Hospital Network',
+    hospitalName: 'SwasthyaLink Multi-Hospital Network',
     allowedAdmissionIds: ['ADM-2026-402B', 'ADM-2026-408A', 'ADM-2026-910C'],
   },
 };

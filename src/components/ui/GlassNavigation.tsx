@@ -70,6 +70,52 @@ export function GlassNavigation() {
 
   return (
     <>
+      {/* Mobile & Tablet Top Brand Bar */}
+      <header className="lg:hidden w-full max-w-[440px] mx-auto px-5 pt-4 pb-1 flex items-center justify-between gap-2 z-20">
+        <button
+          type="button"
+          onClick={() => setActiveTab('home')}
+          className="text-left rounded-xl py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-[0.98] transition-transform duration-100"
+        >
+          <span className="font-headline text-title-lg tracking-tight text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
+            SwasthyaLink
+            {demoModeEnabled && mode === 'demo' && (
+              <span className="px-2 py-0.5 rounded-full bg-yellow-card text-on-yellow-card font-label text-[10px] tracking-wide">
+                DEMO
+              </span>
+            )}
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="w-10 h-10 rounded-full liquid-glass inline-flex items-center justify-center text-light-on-surface dark:text-dark-on-surface active:scale-95 transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            {darkMode ? (
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('settings')}
+            aria-label="Open Settings"
+            aria-current={activeTab === 'settings' ? 'page' : undefined}
+            className={`w-10 h-10 rounded-full liquid-glass inline-flex items-center justify-center active:scale-95 transition-transform duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+              activeTab === 'settings'
+                ? 'text-light-primary dark:text-dark-primary ring-1 ring-light-primary/45 dark:ring-dark-primary/45'
+                : 'text-light-on-surface dark:text-dark-on-surface'
+            }`}
+          >
+            <Settings className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
       {/* Desktop Liquid Glass Sidebar */}
       <aside
         aria-label="Primary Sidebar Navigation"
@@ -116,7 +162,7 @@ export function GlassNavigation() {
               className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-xl"
             >
               <span className="font-headline text-headline-md tracking-tight text-light-on-surface dark:text-dark-on-surface flex items-center gap-2">
-                CareNest
+                SwasthyaLink
                 {demoModeEnabled && mode === 'demo' && (
                   <span className="px-2 py-0.5 rounded-full bg-yellow-card text-on-yellow-card font-label text-[10px] tracking-wide">
                     DEMO

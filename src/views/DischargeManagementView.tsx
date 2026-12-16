@@ -10,7 +10,6 @@ import {
   Code2,
   FileText,
   Lock,
-  Settings,
   Wallet,
   XCircle,
 } from 'lucide-react';
@@ -22,13 +21,11 @@ import { FinalDischargeSummarySection } from '../components/discharge/FinalDisch
 import { InsuranceSection } from '../components/discharge/InsuranceSection';
 import { PaymentSection } from '../components/discharge/PaymentSection';
 import { StaffDischargeWorkspace } from '../components/discharge/StaffDischargeWorkspace';
-import { FloatingActionButton } from '../components/ui/FloatingActionButton';
 import { GlassButton } from '../components/ui/GlassButton';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlassModal } from '../components/ui/GlassModal';
 import { GlassSkeleton } from '../components/ui/GlassSkeleton';
 import { StatusBubble } from '../components/ui/StatusBubble';
-import { useCare } from '../context/CareContext';
 import { useDischarge } from '../context/DischargeContext';
 import type { ChecklistItemStatus, DischargeDocument } from '../types/discharge';
 
@@ -37,7 +34,6 @@ function formatINR(val: number): string {
 }
 
 export function DischargeManagementView() {
-  const { setActiveTab } = useCare();
   const {
     session,
     mode,
@@ -123,26 +119,16 @@ export function DischargeManagementView() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {!isStaff && !summary.discharged && (
-            <GlassButton
-              variant="primary"
-              size="sm"
-              onClick={() => setRequestModalOpen(true)}
-              leftIcon={<ClipboardCheck className="w-4 h-4" aria-hidden="true" />}
-            >
-              Request Discharge
-            </GlassButton>
-          )}
-          <span className="lg:hidden">
-            <FloatingActionButton
-              icon={<Settings className="w-5 h-5" aria-hidden="true" />}
-              label="Open Settings"
-              tone="glass"
-              onClick={() => setActiveTab('settings')}
-            />
-          </span>
-        </div>
+        {!isStaff && !summary.discharged && (
+          <GlassButton
+            variant="primary"
+            size="sm"
+            onClick={() => setRequestModalOpen(true)}
+            leftIcon={<ClipboardCheck className="w-4 h-4" aria-hidden="true" />}
+          >
+            Request Discharge
+          </GlassButton>
+        )}
       </header>
 
       {/* Role-Gated Staff Workspace (Collapsible when signed in as hospital staff) */}

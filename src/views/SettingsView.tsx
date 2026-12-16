@@ -167,7 +167,7 @@ export function SettingsView() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            CareNest Preferences &amp; Access
+            SwasthyaLink Preferences &amp; Access
           </p>
           <h1 className="font-headline text-headline-lg lg:text-display-lg text-light-on-surface dark:text-dark-on-surface flex items-center gap-2.5">
             <Settings className="w-7 h-7 text-light-primary dark:text-dark-primary" aria-hidden="true" />

@@ -85,23 +85,13 @@ export function PatientOverviewView() {
     <div className="flex flex-col gap-5 lg:gap-6">
       {/* Top Floating Glass App Bar */}
       <header className="flex items-center justify-between gap-3 relative z-20">
-        <div className="flex items-center gap-2">
-          <FloatingActionButton
-            icon={<Bell className="w-5 h-5" aria-hidden="true" />}
-            label="View care notifications"
-            tone="glass"
-            badge={hasUnreadUpdates}
-            onClick={handleOpenUpdates}
-          />
-          <span className="lg:hidden">
-            <FloatingActionButton
-              icon={<Settings className="w-5 h-5" aria-hidden="true" />}
-              label="Open Settings"
-              tone="glass"
-              onClick={() => setActiveTab('settings')}
-            />
-          </span>
-        </div>
+        <FloatingActionButton
+          icon={<Bell className="w-5 h-5" aria-hidden="true" />}
+          label="View care notifications"
+          tone="glass"
+          badge={hasUnreadUpdates}
+          onClick={handleOpenUpdates}
+        />
 
         <InteractiveGlassTile
           maxTilt={0}

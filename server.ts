@@ -1694,7 +1694,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, '0.0.0.0', () => {
-    console.log(`CareNest server listening on http://0.0.0.0:${port} (${APP_MODE} mode)`);
+    console.log(`SwasthyaLink server listening on http://0.0.0.0:${port} (${APP_MODE} mode)`);
   });
 }
 

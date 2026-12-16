@@ -192,7 +192,7 @@ export function DischargeProvider({ children }: { children: React.ReactNode }) {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Failed to connect to CareNest server');
+          setError(err instanceof Error ? err.message : 'Failed to connect to SwasthyaLink server');
         }
       } finally {
         if (!cancelled) setLoading(false);

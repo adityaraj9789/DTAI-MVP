@@ -118,7 +118,7 @@ export function DailyCareRoundsView() {
   return (
     <div className="flex flex-col lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
       {/* Deep Purple / Lavender Hero Header */}
-      <section className="relative lg:col-span-5 bg-gradient-to-b from-lavender-hero to-light-tertiary px-5 pt-6 pb-14 lg:pb-10 lg:rounded-3xl text-on-lavender-hero flex flex-col items-center gap-4 shadow-[0_18px_42px_rgba(68,40,120,0.28)]">
+      <section className="relative lg:col-span-5 bg-gradient-to-b from-lavender-hero to-light-tertiary px-5 pt-6 pb-14 lg:pb-10 rounded-t-[28px] lg:rounded-3xl text-on-lavender-hero flex flex-col items-center gap-4 shadow-[0_18px_42px_rgba(68,40,120,0.28)]">
         {/* Floating Glass Top Navigation Row */}
         <header className="w-full flex items-center justify-between">
           <FloatingActionButton

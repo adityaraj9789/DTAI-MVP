@@ -25,7 +25,7 @@ function CareNestShell() {
 
         <main
           className={`flex-1 min-w-0 pb-28 lg:pb-6 ${
-            isCarePlan ? 'px-0 pt-0 lg:px-0 lg:pt-0' : 'px-5 pt-6 lg:px-0 lg:pt-0'
+            isCarePlan ? 'px-0 pt-2 lg:px-0 lg:pt-0' : 'px-5 pt-3 lg:px-0 lg:pt-0'
           }`}
         >
           <div className="mx-auto w-full max-w-[440px] lg:max-w-none">
